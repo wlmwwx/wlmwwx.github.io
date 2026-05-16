@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wlmwwx - GitHub Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border: #30363d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-tertiary: #6e7681;
+      --accent: #58a6ff;
+      --accent-hover: #79c0ff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --purple: #a371f7;
+      --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(88, 166, 255, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 70%, rgba(163, 113, 247, 0.08) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-2%, -2%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--bg-tertiary);
+      box-shadow: 0 0 0 4px var(--accent),
+                  0 8px 32px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px var(--accent-hover),
+                  0 12px 48px rgba(88, 166, 255, 0.3);
+    }
+
+    .status-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: var(--green);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 4px solid var(--bg-primary);
+    }
+
+    .name {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .username {
+      font-size: 24px;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 16px;
+    }
+
+    .bio {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    /* Social Links */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover {
+      background: var(--bg-tertiary);
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .social-link svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Stats Section */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 60px 0;
+    }
+
+    .stat-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title svg {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+    }
+
+    /* Repositories Section */
+    .repositories {
+      padding: 40px 0;
+    }
+
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .repo-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .repo-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .repo-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .repo-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--text-tertiary);
+    }
+
+    .repo-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .repo-description {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      flex-grow: 1;
+      margin-bottom: 16px;
+    }
+
+    .repo-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-tertiary);
+    }
+
+    .repo-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .repo-stat svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .language-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .language-python { background: #3572A5; }
+    .language-javascript { background: #f1e05a; }
+    .language-typescript { background: #3178c6; }
+    .language-go { background: #00ADD8; }
+    .language-rust { background: #dea584; }
+    .language-cpp { background: #f34b7d; }
+    .language-c { background: #555555; }
+    .language-java { background: #b07219; }
+    .language-ruby { background: #701516; }
+    .language-php { background: #4F5D95; }
+    .language-lua { background: #000080; }
+    .language-shell { background: #89e051; }
+
+    /* Activity Section */
+    .activity {
+      padding: 40px 0 80px;
+    }
+
+    .activity-timeline {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .activity-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .activity-icon.push { background: rgba(63, 185, 80, 0.15); color: var(--green); }
+    .activity-icon.create { background: rgba(88, 166, 255, 0.15); color: var(--accent); }
+    .activity-icon.issues { background: rgba(210, 153, 34, 0.15); color: var(--orange); }
+    .activity-icon.pr { background: rgba(163, 113, 247, 0.15); color: var(--purple); }
+
+    .activity-content {
+      flex-grow: 1;
+    }
+
+    .activity-text {
+      color: var(--text-primary);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .activity-text a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .activity-text a:hover {
+      text-decoration: underline;
+    }
+
+    .activity-time {
+      color: var(--text-tertiary);
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-tertiary);
+      font-size: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .name { font-size: 36px; }
+      .username { font-size: 20px; }
+      .bio { font-size: 16px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .repo-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-in {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content animate-in">
+        <div class="avatar-container">
+          <img src="https://avatars.githubusercontent.com/u/14148849?v=4" alt="wlmwwx" class="avatar">
+          <div class="status-badge"></div>
+        </div>
+        <h1 class="name">wlmwwx</h1>
+        <p class="username">@wlmwwx</p>
+        <p class="bio">@OSSDAO-ORG • AIRDROP-0xd121aeE251E9F798726043AAEc0Ca84e913E3a7d</p>
+        <div class="social-links">
+          <a href="https://github.com/wlmwwx" class="social-link" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://twitter.com/wlmwwx" class="social-link" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            @wlmwwx
+          </a>
+          <a href="mailto:wlmwwx@gmail.com" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            wlmwwx@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats animate-in delay-1">
+      <div class="stat-card">
+        <div class="stat-value">144</div>
+        <div class="stat-label">Repositories</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1</div>
+        <div class="stat-label">Followers</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">5</div>
+        <div class="stat-label">Following</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1</div>
+        <div class="stat-label">Stars</div>
+      </div>
+    </section>
+
+    <!-- Popular Repositories -->
+    <section class="repositories animate-in delay-2">
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Top Repositories
+      </h2>
+      <div class="repo-grid">
+        <a href="https://github.com/wlmwwx/OpenMQTTGateway" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">OpenMQTTGateway</span>
+          </div>
+          <p class="repo-description">MQTT gateway for ESP8266, ESP32, Sonoff RF Bridge or Arduino with bidirectional 433mhz/315mhz/868mhz communications</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot language-cpp"></span> C++</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6z"/></svg> 0</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/wlmwwx/JD_Sign_Action" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">JD_Sign_Action</span>
+          </div>
+          <p class="repo-description">基于GitHub Actions的京东自动化签到</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6z"/></svg> 1</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/wlmwwx/iot-coap" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">iot-coap</span>
+          </div>
+          <p class="repo-description">IoT Learning with CoAP Protocol</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot language-javascript"></span> JavaScript</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/wlmwwx/http3-file-transfer" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">http3-file-transfer</span>
+          </div>
+          <p class="repo-description">A Go application that implements file upload and download functionality using HTTP3 protocol</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot language-go"></span> Go</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/wlmwwx/TinyGSM" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">TinyGSM</span>
+          </div>
+          <p class="repo-description">A small Arduino library for GSM modules. Supported modules: SIM800, SIM900, A6, A7, M590, ESP8266-AT and variants</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot language-cpp"></span> C++</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
+
+        <a href="https://github.com/wlmwwx/wechat_jump_hack" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">wechat_jump_hack</span>
+          </div>
+          <p class="repo-description">腾讯微信跳一跳破解（目前最高19844分）</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot language-java"></span> Java</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent Activity -->
+    <section class="activity animate-in delay-3">
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Recent Activity
+      </h2>
+      <div class="activity-timeline">
+        <div class="activity-item">
+          <div class="activity-icon push">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Pushed to <a href="https://github.com/wlmwwx/Doctor-AI-Agents-Website-Builder-SaaS-Starter-File">Doctor-AI-Agents-Website-Builder-SaaS-Starter-File</a></p>
+            <span class="activity-time">2026-05-15</span>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon issues">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Opened 20 issues in <a href="https://github.com/wlmwwx/Doctor-AI-Agents-Website-Builder-SaaS-Starter-File">Doctor-AI-Agents-Website-Builder-SaaS-Starter-File</a></p>
+            <span class="activity-time">2026-05-15</span>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon create">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Created branch in <a href="https://github.com/wlmwwx/Doctor-AI-Agents-Website-Builder-SaaS-Starter-File">Doctor-AI-Agents-Website-Builder-SaaS-Starter-File</a></p>
+            <span class="activity-time">2026-05-15</span>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon push">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Pushed to <a href="https://github.com/wlmwwx/sports-venue-booking">sports-venue-booking</a></p>
+            <span class="activity-time">2026-05-14</span>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon issues">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Opened 18 issues in <a href="https://github.com/wlmwwx/sports-venue-booking">sports-venue-booking</a></p>
+            <span class="activity-time">2026-05-13</span>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon create">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Created repository <a href="https://github.com/wlmwwx/sports-venue-booking">sports-venue-booking</a></p>
+            <span class="activity-time">2026-05-13</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with ❤️ by <a href="https://github.com/wlmwwx" style="color: var(--accent); text-decoration: none;">wlmwwx</a> • © 2026</p>
+    </footer>
+  </div>
+</body>
+</html>
