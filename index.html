@@ -1,245 +1,398 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  
-  
-  <title>Hexo</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta property="og:type" content="website">
-<meta property="og:title" content="Hexo">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="John Doe">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
-  
-  
-    <link rel="shortcut icon" href="/favicon.png">
-  
-  
-    
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/typeface-source-code-pro@0.0.71/index.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wlmwwx - GitHub Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0d1117;
+      --bg-secondary: #161b22;
+      --bg-tertiary: #21262d;
+      --border: #30363d;
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-tertiary: #6e7681;
+      --accent: #58a6ff;
+      --accent-hover: #79c0ff;
+      --green: #3fb950;
+      --orange: #d29922;
+      --red: #f85149;
+      --purple: #a371f7;
+    }
 
-  
-  
-<link rel="stylesheet" href="/css/style.css">
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  
-    
-<link rel="stylesheet" href="/fancybox/jquery.fancybox.min.css">
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
 
-  
-<meta name="generator" content="Hexo 5.3.0"></head>
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
+    .hero {
+      padding: 80px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(88, 166, 255, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 70%, rgba(163, 113, 247, 0.08) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-2%, -2%); }
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .avatar-container { position: relative; display: inline-block; margin-bottom: 24px; }
+
+    .avatar {
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      border: 4px solid var(--bg-tertiary);
+      box-shadow: 0 0 0 4px var(--accent), 0 8px 32px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .avatar:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 4px var(--accent-hover), 0 12px 48px rgba(88,166,255,0.3);
+    }
+
+    .status-badge {
+      position: absolute; bottom: 8px; right: 8px;
+      background: var(--green);
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      border: 4px solid var(--bg-primary);
+    }
+
+    .name {
+      font-size: 48px; font-weight: 700; margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .username {
+      font-size: 24px; color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; margin-bottom: 16px;
+    }
+
+    .bio {
+      font-size: 18px; color: var(--text-secondary);
+      max-width: 600px; margin: 0 auto 32px; line-height: 1.7;
+    }
+
+    .social-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    .social-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px;
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--text-secondary);
+      text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover {
+      background: var(--bg-tertiary); border-color: var(--accent);
+      color: var(--accent); transform: translateY(-2px);
+    }
+
+    .social-link svg { width: 18px; height: 18px; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 60px 0; }
+
+    .stat-card {
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; text-align: center;
+      transition: all 0.3s ease; position: relative; overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      opacity: 0; transition: opacity 0.3s ease;
+    }
+
+    .stat-card:hover::before { opacity: 1; }
+    .stat-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+
+    .stat-value { font-size: 36px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .stat-label { font-size: 14px; color: var(--text-secondary); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+
+    .section-title { font-size: 28px; font-weight: 600; margin-bottom: 32px; display: flex; align-items: center; gap: 12px; }
+    .section-title svg { width: 28px; height: 28px; color: var(--accent); }
+
+    .repositories { padding: 40px 0; }
+
+    .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+
+    .repo-card {
+      background: var(--bg-secondary); border: 1px solid var(--border);
+      border-radius: 12px; padding: 24px; text-decoration: none; color: inherit;
+      transition: all 0.3s ease; display: flex; flex-direction: column; height: 100%;
+    }
+
+    .repo-card:hover {
+      border-color: var(--accent); transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .repo-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .repo-icon { width: 20px; height: 20px; color: var(--text-tertiary); }
+    .repo-name { font-size: 18px; font-weight: 600; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .repo-description { font-size: 14px; color: var(--text-secondary); line-height: 1.6; flex-grow: 1; margin-bottom: 16px; }
+
+    .repo-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--text-tertiary); }
+    .repo-stat { display: flex; align-items: center; gap: 4px; }
+    .repo-stat svg { width: 14px; height: 14px; }
+
+    .language-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+    .activity { padding: 40px 0 80px; }
+    .activity-timeline { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+
+    .activity-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .activity-item:last-child { border-bottom: none; }
+
+    .activity-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .activity-icon.push { background: rgba(63, 185, 80, 0.15); color: var(--green); }
+    .activity-icon.create { background: rgba(88, 166, 255, 0.15); color: var(--accent); }
+    .activity-icon.issues { background: rgba(210, 153, 34, 0.15); color: var(--orange); }
+
+    .activity-content { flex-grow: 1; }
+    .activity-text { color: var(--text-primary); font-size: 15px; margin-bottom: 4px; }
+    .activity-text a { color: var(--accent); text-decoration: none; }
+    .activity-text a:hover { text-decoration: underline; }
+    .activity-time { color: var(--text-tertiary); font-size: 13px; font-family: 'JetBrains Mono', monospace; }
+
+    .footer {
+      text-align: center; padding: 40px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-tertiary); font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .name { font-size: 36px; }
+      .username { font-size: 20px; }
+      .bio { font-size: 16px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .repo-grid { grid-template-columns: 1fr; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-in { animation: fadeInUp 0.6s ease forwards; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+  </style>
+</head>
 <body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="banner"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="/" id="logo">Hexo</a>
-      </h1>
-      
-    </div>
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"></a>
-        
-          <a class="main-nav-link" href="/">Home</a>
-        
-          <a class="main-nav-link" href="/archives">Archives</a>
-        
-      </nav>
-      <nav id="sub-nav">
-        
-          <a id="nav-rss-link" class="nav-icon" href="/atom.xml" title="RSS Feed"></a>
-        
-        <a id="nav-search-btn" class="nav-icon" title="Search"></a>
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//google.com/search" method="get" accept-charset="UTF-8" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="Search"><button type="submit" class="search-form-submit">&#xF002;</button><input type="hidden" name="sitesearch" value="http://example.com"></form>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-content animate-in">
+        <div class="avatar-container">
+          <img src="https://avatars.githubusercontent.com/u/14148849?v=4" alt="wlmwwx" class="avatar">
+          <div class="status-badge"></div>
+        </div>
+        <h1 class="name">wlmwwx</h1>
+        <p class="username">@wlmwwx</p>
+        <p class="bio">@OSSDAO-ORG • AIRDROP-0xd121aeE251E9F798726043AAEc0Ca84e913E3a7d</p>
+        <div class="social-links">
+          <a href="https://github.com/wlmwwx" class="social-link" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://twitter.com/wlmwwx" class="social-link" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            @wlmwwx
+          </a>
+          <a href="mailto:wlmwwx@gmail.com" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            wlmwwx@gmail.com
+          </a>
+        </div>
       </div>
-    </div>
-  </div>
-</header>
+    </section>
 
-      <div class="outer">
-        <section id="main">
-  
-    <article id="post-title" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2021/02/06/title/" class="article-date">
-  <time class="dt-published" datetime="2021-02-06T12:11:28.000Z" itemprop="datePublished">2021-02-06</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2021/02/06/title/">title</a>
-    </h1>
-  
+    <section class="stats animate-in delay-1">
+      <div class="stat-card"><div class="stat-value">144</div><div class="stat-label">Repositories</div></div>
+      <div class="stat-card"><div class="stat-value">1</div><div class="stat-label">Followers</div></div>
+      <div class="stat-card"><div class="stat-value">5</div><div class="stat-label">Following</div></div>
+      <div class="stat-card"><div class="stat-value">1</div><div class="stat-label">Stars</div></div>
+    </section>
 
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2021/02/06/title/" data-id="ckkugk54a00017chs8jfj28bs" data-title="title" class="article-share-link">Share</a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
+    <section class="repositories animate-in delay-2">
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Top Repositories
+      </h2>
+      <div class="repo-grid">
+        <a href="https://github.com/wlmwwx/OpenMQTTGateway" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">OpenMQTTGateway</span>
+          </div>
+          <p class="repo-description">MQTT gateway for ESP8266, ESP32, Sonoff RF Bridge with bidirectional 433mhz/315mhz/868mhz communications</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot" style="background:#f34b7d"></span> C++</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
 
+        <a href="https://github.com/wlmwwx/JD_Sign_Action" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">JD_Sign_Action</span>
+          </div>
+          <p class="repo-description">基于GitHub Actions的京东自动化签到</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6z"/></svg> 1</span>
+          </div>
+        </a>
 
+        <a href="https://github.com/wlmwwx/http3-file-transfer" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">http3-file-transfer</span>
+          </div>
+          <p class="repo-description">Go application for file upload/download using HTTP3 protocol</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot" style="background:#00ADD8"></span> Go</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
 
-  
-    <article id="post-hello-world" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
-  <div class="article-meta">
-    <a href="/2021/02/06/hello-world/" class="article-date">
-  <time class="dt-published" datetime="2021-02-06T09:55:13.351Z" itemprop="datePublished">2021-02-06</time>
-</a>
-    
-  </div>
-  <div class="article-inner">
-    
-    
-      <header class="article-header">
-        
-  
-    <h1 itemprop="name">
-      <a class="p-name article-title" href="/2021/02/06/hello-world/">Hello World</a>
-    </h1>
-  
+        <a href="https://github.com/wlmwwx/TinyGSM" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">TinyGSM</span>
+          </div>
+          <p class="repo-description">Arduino GSM library supporting SIM800, SIM900, A6, A7, M590, ESP8266-AT</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot" style="background:#f34b7d"></span> C++</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
 
-      </header>
-    
-    <div class="e-content article-entry" itemprop="articleBody">
-      
-        <p>Welcome to <a target="_blank" rel="noopener" href="https://hexo.io/">Hexo</a>! This is your very first post. Check <a target="_blank" rel="noopener" href="https://hexo.io/docs/">documentation</a> for more info. If you get any problems when using Hexo, you can find the answer in <a target="_blank" rel="noopener" href="https://hexo.io/docs/troubleshooting.html">troubleshooting</a> or you can ask me on <a target="_blank" rel="noopener" href="https://github.com/hexojs/hexo/issues">GitHub</a>.</p>
-<h2 id="Quick-Start"><a href="#Quick-Start" class="headerlink" title="Quick Start"></a>Quick Start</h2><h3 id="Create-a-new-post"><a href="#Create-a-new-post" class="headerlink" title="Create a new post"></a>Create a new post</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo new <span class="string">&quot;My New Post&quot;</span></span><br></pre></td></tr></table></figure>
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/writing.html">Writing</a></p>
-<h3 id="Run-server"><a href="#Run-server" class="headerlink" title="Run server"></a>Run server</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo server</span><br></pre></td></tr></table></figure>
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/server.html">Server</a></p>
-<h3 id="Generate-static-files"><a href="#Generate-static-files" class="headerlink" title="Generate static files"></a>Generate static files</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo generate</span><br></pre></td></tr></table></figure>
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/generating.html">Generating</a></p>
-<h3 id="Deploy-to-remote-sites"><a href="#Deploy-to-remote-sites" class="headerlink" title="Deploy to remote sites"></a>Deploy to remote sites</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$ hexo deploy</span><br></pre></td></tr></table></figure>
-<p>More info: <a target="_blank" rel="noopener" href="https://hexo.io/docs/one-command-deployment.html">Deployment</a></p>
+        <a href="https://github.com/wlmwwx/iot-coap" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">iot-coap</span>
+          </div>
+          <p class="repo-description">IoT Learning with CoAP Protocol</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot" style="background:#f1e05a"></span> JavaScript</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
 
-      
-    </div>
-    <footer class="article-footer">
-      <a data-url="http://example.com/2021/02/06/hello-world/" data-id="ckkugk53x00007chs44hn79vv" data-title="Hello World" class="article-share-link">Share</a>
-      
-      
-      
-    </footer>
-  </div>
-  
-</article>
-
-
-
-  
-
-
-</section>
-        
-          <aside id="sidebar">
-  
-    
-
-  
-    
-
-  
-    
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Archives</h3>
-    <div class="widget">
-      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2021/02/">February 2021</a></li></ul>
-    </div>
-  </div>
-
-
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">Recent Posts</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="/2021/02/06/title/">title</a>
-          </li>
-        
-          <li>
-            <a href="/2021/02/06/hello-world/">Hello World</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-
-  
-</aside>
-        
+        <a href="https://github.com/wlmwwx/wechat_jump_hack" class="repo-card" target="_blank">
+          <div class="repo-header">
+            <svg class="repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM9 9h6v6H9z"/></svg>
+            <span class="repo-name">wechat_jump_hack</span>
+          </div>
+          <p class="repo-description">腾讯微信跳一跳破解（最高19844分）</p>
+          <div class="repo-meta">
+            <span class="repo-stat"><span class="language-dot" style="background:#b07219"></span> Java</span>
+            <span class="repo-stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg> 1</span>
+          </div>
+        </a>
       </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      
-      &copy; 2021 John Doe<br>
-      Powered by <a href="https://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
+    </section>
 
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="/" class="mobile-nav-link">Home</a>
-  
-    <a href="/archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
+    <section class="activity animate-in delay-3">
+      <h2 class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Recent Activity
+      </h2>
+      <div class="activity-timeline">
+        <div class="activity-item">
+          <div class="activity-icon push">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Pushed to <a href="https://github.com/wlmwwx/Doctor-AI-Agents-Website-Builder-SaaS-Starter-File" target="_blank">Doctor-AI-Agents-Website-Builder-SaaS-Starter-File</a></p>
+            <span class="activity-time">2026-05-15</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon issues">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Opened 20 issues in <a href="https://github.com/wlmwwx/Doctor-AI-Agents-Website-Builder-SaaS-Starter-File" target="_blank">Doctor-AI-Agents-Website-Builder-SaaS-Starter-File</a></p>
+            <span class="activity-time">2026-05-15</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon create">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Created branch in <a href="https://github.com/wlmwwx/Doctor-AI-Agents-Website-Builder-SaaS-Starter-File" target="_blank">Doctor-AI-Agents-Website-Builder-SaaS-Starter-File</a></p>
+            <span class="activity-time">2026-05-15</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon push">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Pushed to <a href="https://github.com/wlmwwx/sports-venue-booking" target="_blank">sports-venue-booking</a></p>
+            <span class="activity-time">2026-05-14</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon issues">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Opened 18 issues in <a href="https://github.com/wlmwwx/sports-venue-booking" target="_blank">sports-venue-booking</a></p>
+            <span class="activity-time">2026-05-13</span>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-icon create">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div class="activity-content">
+            <p class="activity-text">Created repository <a href="https://github.com/wlmwwx/sports-venue-booking" target="_blank">sports-venue-booking</a></p>
+            <span class="activity-time">2026-05-13</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-
-<script src="/js/jquery-3.4.1.min.js"></script>
-
-
-
-  
-<script src="/fancybox/jquery.fancybox.min.js"></script>
-
-
-
-
-<script src="/js/script.js"></script>
-
-
-
-
-
+    <footer class="footer">
+      <p>Built with by <a href="https://github.com/wlmwwx" style="color: var(--accent); text-decoration: none;">wlmwwx</a> &copy; 2026</p>
+    </footer>
   </div>
 </body>
 </html>
